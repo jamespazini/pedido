@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Para Daiane ❤️</title>
+<meta name="theme-color" content="#080808">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="rose-background" class="rose-background" aria-hidden="true"></div>
+<div class="glow" aria-hidden="true"></div>
+
+<!-- Botão de música (só aparece se assets/musica.mp3 existir) -->
+<button id="music" class="music" type="button" aria-label="Pausar ou tocar música" hidden>♪</button>
+<audio id="audio" src="assets/musica.mp3" loop preload="none"></audio>
+
+<main>
+  <!-- 1. SURPRESA -->
+  <section id="intro" class="scene active">
+    <p class="script">Daiane, preparei algo especial para você...</p>
+    <button id="open" class="btn yes" type="button">ABRIR MEU CORAÇÃO ❤️</button>
+  </section>
+
+  <!-- 2. CARTA -->
+  <section id="letter" class="scene">
+    <h2 class="script">Para você, Daiane...</h2>
+    <div id="text" class="letter" aria-live="polite"></div>
+    <button id="skip" class="skip" type="button">pular</button>
+  </section>
+
+  <!-- 3. O PEDIDO -->
+  <section id="ask" class="scene">
+    <div class="heart" aria-hidden="true">❤</div>
+    <p class="name">JAMES <span aria-hidden="true">♥</span> DAIANE</p>
+    <h2 class="big">VOCÊ ACEITA SE CASAR COMIGO?</h2>
+    <div class="row">
+      <button id="yes" class="btn yes pulse" type="button">SIM! 💍 ❤️</button>
+      <!-- NÃO: sem nenhum evento ligado, fica parado e não faz nada -->
+      <button id="no" class="btn no" type="button">NÃO</button>
+    </div>
+  </section>
+
+  <!-- 4. FINAL -->
+  <section id="final" class="scene">
+    <div id="garden" class="garden" aria-hidden="true"></div>
+    <div class="stage">
+      <svg id="ring" class="ring" viewBox="0 0 300 330" role="img" aria-label="Aliança dourada gravada com JAMES & DAIANE">
+        <defs>
+          <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#fff1b8"/><stop offset=".35" stop-color="#e2b04a"/>
+            <stop offset=".65" stop-color="#b8861e"/><stop offset="1" stop-color="#ffe08a"/>
+          </linearGradient>
+          <linearGradient id="shine" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <path id="arc" d="M 30 200 A 120 120 0 1 1 270 200 A 120 120 0 1 1 30 200"/>
+          <clipPath id="band"><circle cx="150" cy="200" r="142"/></clipPath>
+        </defs>
+        <circle cx="150" cy="200" r="120" fill="none" stroke="url(#gold)" stroke-width="44"/>
+        <circle cx="150" cy="200" r="141" fill="none" stroke="#fff6cf" stroke-opacity=".5" stroke-width="1.5"/>
+        <text font-family="Montserrat,sans-serif" font-weight="500" font-size="17" letter-spacing="3" fill="#3a2605" text-anchor="middle">
+          <textPath href="#arc" startOffset="75%">JAMES &amp; DAIANE</textPath>
+        </text>
+        <rect class="sweep" x="-80" y="40" width="60" height="320" fill="url(#shine)" transform="skewX(-20)" clip-path="url(#band)"/>
+        <!-- diamante -->
+        <polygon points="150,22 176,46 150,74 124,46" fill="#e8f6ff" stroke="#fff" stroke-width="2"/>
+        <polygon points="124,46 176,46 150,74" fill="#bfe3ff" opacity=".7"/>
+      </svg>
+      <p class="couple-names">James <span aria-hidden="true">♥</span> Daiane</p>
+      <p class="forever">FELIZES PARA SEMPRE ❤️</p>
+      <p class="end">Hoje começa uma nova história. E eu quero escrever cada capítulo ao seu lado.</p>
+      <p class="script sign">Com amor, James.</p>
+      <p class="count" aria-label="Contador de corações">❤ <span id="n">0</span></p>
+    </div>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
